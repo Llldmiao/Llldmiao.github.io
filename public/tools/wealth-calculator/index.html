@@ -99,6 +99,37 @@
             gap: 10px;
         }
 
+        .checkbox-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .checkbox-control input {
+            width: 18px;
+            height: 18px;
+            accent-color: #667eea;
+            cursor: pointer;
+        }
+
+        .delay-control {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 70px;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .delay-control input:disabled {
+            background: #f1f3f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
         .input-group .unit {
             color: #666;
             font-size: 0.9em;
@@ -578,6 +609,19 @@
                 </div>
 
                 <div class="input-group">
+                    <label class="checkbox-control" for="delayContributionReturn">
+                        <input type="checkbox" id="delayContributionReturn" onchange="updateContributionDelayState()">
+                        新增资金延迟计算收益
+                    </label>
+                    <div class="delay-control">
+                        <input type="number" id="contributionDelayMonths" value="3" min="0" step="1"
+                               disabled oninput="updateContributionDelayState()" onkeypress="handleEnterKey(event)">
+                        <span>个月</span>
+                    </div>
+                    <div class="unit" id="contributionDelayHint">关闭时：每月新增在月末加入资产，下月开始产生收益</div>
+                </div>
+
+                <div class="input-group">
                     <label for="contributionDuration">新增持续时间</label>
                     <div class="duration-control">
                         <input type="number" id="contributionDuration" value="10" step="1" min="0"
@@ -678,6 +722,26 @@
             }
         }
 
+        function getContributionDelayMonths() {
+            const enabled = document.getElementById('delayContributionReturn').checked;
+            if (!enabled) return 0;
+
+            const months = parseInt(document.getElementById('contributionDelayMonths').value) || 0;
+            return Math.max(0, months);
+        }
+
+        function updateContributionDelayState() {
+            const enabled = document.getElementById('delayContributionReturn').checked;
+            const delayInput = document.getElementById('contributionDelayMonths');
+            const hint = document.getElementById('contributionDelayHint');
+            const delayMonths = getContributionDelayMonths();
+
+            delayInput.disabled = !enabled;
+            hint.textContent = enabled
+                ? `开启时：每月新增等待 ${delayMonths} 个月后加入可产生收益的资产`
+                : '关闭时：每月新增在月末加入资产，下月开始产生收益';
+        }
+
         function getContributionMonths() {
             const duration = parseFloat(document.getElementById('contributionDuration').value) || 0;
             const unit = document.getElementById('contributionDurationUnit').value;
@@ -714,22 +778,35 @@
             annualReturn,
             targetAsset,
             simulationMonths,
-            contributionMonths
+            contributionMonths,
+            contributionDelayMonths = 0
         }) {
             const monthlyReturn = Math.pow(1 + annualReturn, 1 / 12) - 1;
             const monthlyData = [];
+            const pendingContributions = [];
             let currentAsset = initialAsset;
             let totalContribution = 0;
             let totalInvestmentReturn = 0;
             let targetMonth = currentAsset >= targetAsset ? 0 : null;
 
             for (let month = 1; month <= simulationMonths; month++) {
+                while (pendingContributions.length > 0 && pendingContributions[0].availableMonth <= month) {
+                    currentAsset += pendingContributions.shift().amount;
+                }
+
                 const investmentReturn = currentAsset * monthlyReturn;
                 currentAsset += investmentReturn;
                 totalInvestmentReturn += investmentReturn;
 
                 if (month <= contributionMonths) {
-                    currentAsset += monthlyIncrease;
+                    if (contributionDelayMonths > 0) {
+                        pendingContributions.push({
+                            amount: monthlyIncrease,
+                            availableMonth: month + contributionDelayMonths
+                        });
+                    } else {
+                        currentAsset += monthlyIncrease;
+                    }
                     totalContribution += monthlyIncrease;
                 }
 
@@ -786,6 +863,7 @@
             const yearsToSimulate = parseInt(document.getElementById('yearsToSimulate').value);
             const simulationMonths = yearsToSimulate * 12;
             const contributionMonths = getContributionMonths();
+            const contributionDelayMonths = getContributionDelayMonths();
 
             // 计算目标资产
             const targetAsset = initialAsset * targetMultiple;
@@ -795,7 +873,8 @@
                 annualReturn,
                 targetAsset,
                 simulationMonths,
-                contributionMonths: Math.min(contributionMonths, simulationMonths)
+                contributionMonths: Math.min(contributionMonths, simulationMonths),
+                contributionDelayMonths
             });
             const targetProjection = simulateWealth({
                 initialAsset,
@@ -803,7 +882,8 @@
                 annualReturn,
                 targetAsset,
                 simulationMonths: 100 * 12,
-                contributionMonths
+                contributionMonths,
+                contributionDelayMonths
             });
             const timeline = projection.monthlyData
                 .filter(item => item.month % 12 === 0)
@@ -889,6 +969,7 @@
         // 页面加载时自动计算一次
         window.onload = function() {
             syncContributionDuration(true);
+            updateContributionDelayState();
             calculate();
         };
     </script>
