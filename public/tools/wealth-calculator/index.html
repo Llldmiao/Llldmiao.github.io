@@ -9,7 +9,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产增长计算器</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <style>
         * {
             margin: 0;
@@ -584,8 +583,20 @@
             }
         }
     </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/looseleaf/kevin-sans.css">
+    <link rel="stylesheet" href="/styles/notebook.css">
+    <link rel="stylesheet" href="/styles/calculators.css">
 </head>
-<body>
+<body data-calculator="wealth">
+    <nav class="calculator-nav" aria-label="工具导航">
+        <a class="calculator-brand" href="/">Llldmiao</a>
+        <a href="/projects/">全部项目</a>
+        <button class="calculator-theme" type="button" aria-label="切换到深色模式" data-theme-toggle>
+            <span class="calculator-moon" aria-hidden="true">☾</span>
+            <span class="calculator-sun" aria-hidden="true">☀</span>
+        </button>
+    </nav>
     <div class="container">
         <div class="header">
             <h1>💰 资产增长计算器</h1>
@@ -973,5 +984,6 @@
             calculate();
         };
     </script>
+    <script src="/scripts/site.js"></script>
 </body>
 </html>

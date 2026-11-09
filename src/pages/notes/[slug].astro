@@ -1,8 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
-import SiteFooter from "@/components/SiteFooter.astro";
-import SiteHeader from "@/components/SiteHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/content.css";
 
 export async function getStaticPaths() {
   const notes = await getCollection("notes");
@@ -21,12 +20,11 @@ const visibleHeadings = headings.filter((heading) => heading.depth === 2 || head
 ---
 
 <BaseLayout title={title} description={note.data.description}>
-  <SiteHeader variant="article" />
   <main id="main" class="article-shell">
     <section class="article-hero" aria-labelledby="article-title">
       <div class="article-hero-inner">
-        <a class="back-link article-back-link" href="/notes/">Notes</a>
-        <p class="eyebrow article-eyebrow">{note.data.kind} / {note.data.status}</p>
+        <a class="article-back-link" href="/notes/">← 全部笔记</a>
+        <p class="content-label">{note.data.kind} / {note.data.status}</p>
         <h1 id="article-title">{note.data.title}</h1>
         <p class="article-deck">{note.data.description}</p>
         <div class="article-meta-line" aria-label="文章信息">
@@ -39,19 +37,13 @@ const visibleHeadings = headings.filter((heading) => heading.depth === 2 || head
           </div>
         )}
       </div>
-      <div class="article-hero-shape article-hero-shape-a" aria-hidden="true"></div>
-      <div class="article-hero-shape article-hero-shape-b" aria-hidden="true"></div>
-      <div class="article-hero-shape article-hero-shape-c" aria-hidden="true"></div>
     </section>
 
     <div class="article-reading-layout">
-      <article class="prose article-prose">
-        <Content />
-      </article>
       {visibleHeadings.length > 0 && (
         <aside class="article-toc" aria-label="文章目录">
-          <p>Table of Contents</p>
-          <nav>
+          <p>文章目录</p>
+          <nav aria-label="文章章节">
             {visibleHeadings.map((heading) => (
               <a class={`toc-depth-${heading.depth}`} href={`#${heading.slug}`}>
                 {heading.text}
@@ -60,7 +52,9 @@ const visibleHeadings = headings.filter((heading) => heading.depth === 2 || head
           </nav>
         </aside>
       )}
+      <article class="prose article-prose">
+        <Content />
+      </article>
     </div>
   </main>
-  <SiteFooter />
 </BaseLayout>

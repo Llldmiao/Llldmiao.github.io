@@ -1,8 +1,8 @@
 const root = document.documentElement;
 const themeToggle = document.querySelector("[data-theme-toggle]");
-const storedTheme = localStorage.getItem("theme");
+const storedTheme = localStorage.getItem("theme") ?? localStorage.getItem("stockCalculatorTheme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-const initialTheme = storedTheme || (prefersDark ? "dark" : "light");
+const initialTheme = ["dark", "light"].includes(storedTheme) ? storedTheme : (prefersDark ? "dark" : "light");
 
 function setTheme(theme) {
   root.dataset.theme = theme;
@@ -20,30 +20,12 @@ themeToggle?.addEventListener("click", () => {
   });
 });
 
-const filterButtons = Array.from(document.querySelectorAll("[data-filter]"));
-const projectRows = Array.from(document.querySelectorAll(".project-row"));
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => item.classList.toggle("is-active", item === button));
-    projectRows.forEach((row) => {
-      const categories = row.dataset.category.split(" ");
-      row.classList.toggle("is-hidden", filter !== "all" && !categories.includes(filter));
-    });
-  });
-});
-
 const canvas = document.querySelector("#hero-field");
 const context = canvas?.getContext("2d");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pointer = { x: 0.5, y: 0.5 };
 let nodes = [];
 let animationFrame = 0;
-
-function cssVar(name) {
-  return getComputedStyle(root).getPropertyValue(name).trim();
-}
 
 function resizeCanvas() {
   if (!canvas || !context) return;
@@ -63,7 +45,7 @@ function createNodes(width, height) {
     y: Math.random() * height,
     vx: (Math.random() - 0.5) * 0.24,
     vy: (Math.random() - 0.5) * 0.24,
-    radius: 2 + Math.random() * 3,
+    radius: 1.5 + Math.random() * 2,
     label: labels[index % labels.length],
     labelEvery: index % 5 === 0
   }));
@@ -73,10 +55,11 @@ function draw() {
   if (!canvas || !context) return;
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
-  const ink = cssVar("--ink");
-  const accent = cssVar("--accent");
-  const warm = cssVar("--warm");
-  const rule = cssVar("--rule");
+  const style = getComputedStyle(canvas);
+  const ink = style.getPropertyValue("--canvas-ink");
+  const accent = style.getPropertyValue("--canvas-node");
+  const warm = style.getPropertyValue("--canvas-highlight");
+  const rule = style.getPropertyValue("--canvas-line");
 
   context.clearRect(0, 0, width, height);
   context.strokeStyle = rule;
@@ -89,7 +72,7 @@ function draw() {
       const dy = node.y - other.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
       if (distance < 150) {
-        context.globalAlpha = (1 - distance / 150) * 0.34;
+        context.globalAlpha = (1 - distance / 150) * 0.5;
         context.beginPath();
         context.moveTo(node.x, node.y);
         context.lineTo(other.x, other.y);
@@ -127,11 +110,15 @@ function draw() {
   });
 
   context.globalAlpha = 1;
-  animationFrame = window.requestAnimationFrame(draw);
+  if (!reducedMotion) animationFrame = window.requestAnimationFrame(draw);
 }
 
 if (canvas && context) {
-  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("resize", () => {
+    resizeCanvas();
+    if (reducedMotion) draw();
+  });
+  if (reducedMotion) themeToggle?.addEventListener("click", draw);
   window.addEventListener("pointermove", (event) => {
     pointer.x = event.clientX / window.innerWidth;
     pointer.y = event.clientY / window.innerHeight;

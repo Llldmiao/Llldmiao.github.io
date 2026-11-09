@@ -1,4 +1,6 @@
 ---
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -26,10 +28,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://llldmiao.gi
     <meta property="og:url" content={canonical.href} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/fonts/looseleaf/kevin-sans.css" />
+    <link rel="stylesheet" href="/styles/notebook.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
-    <slot />
+    <div class="notebook">
+      <SiteHeader />
+      <slot />
+      <SiteFooter />
+    </div>
     <script src="/scripts/site.js" is:inline></script>
   </body>
 </html>

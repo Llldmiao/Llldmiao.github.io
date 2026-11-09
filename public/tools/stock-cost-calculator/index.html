@@ -477,8 +477,20 @@
             .tab-btn { padding: 15px 10px; }
         }
     </style>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/fonts/looseleaf/kevin-sans.css">
+    <link rel="stylesheet" href="/styles/notebook.css">
+    <link rel="stylesheet" href="/styles/calculators.css">
 </head>
-<body>
+<body data-calculator="stock">
+    <nav class="calculator-nav" aria-label="工具导航">
+        <a class="calculator-brand" href="/">Llldmiao</a>
+        <a href="/projects/">全部项目</a>
+        <button class="calculator-theme" type="button" aria-label="切换到深色模式" data-theme-toggle>
+            <span class="calculator-moon" aria-hidden="true">☾</span>
+            <span class="calculator-sun" aria-hidden="true">☀</span>
+        </button>
+    </nav>
     <div class="container">
         <div class="header">
             <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="切换夜间模式" title="切换夜间模式">🌙</button>
@@ -1255,5 +1267,6 @@
             addBatchRow();
         }
     </script>
+    <script src="/scripts/site.js"></script>
 </body>
 </html>
