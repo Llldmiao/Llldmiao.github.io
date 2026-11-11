@@ -487,22 +487,76 @@
         <a class="calculator-brand" href="/">Llldmiao</a>
         <a href="/projects/">全部项目</a>
         <button class="calculator-theme" type="button" aria-label="切换到深色模式" data-theme-toggle>
-            <span class="calculator-moon" aria-hidden="true">☾</span>
-            <span class="calculator-sun" aria-hidden="true">☀</span>
+            <span class="calculator-moon" aria-hidden="true"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <path d="M13.5 9.5 A5.75 5.75 0 1 1 6.5 2.5 A5 5 0 0 0 13.5 9.5 Z"/>
+  </g>
+</svg> </span>
+            <span class="calculator-sun" aria-hidden="true"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <circle cx="8" cy="8" r="2.75"/>
+    <line x1="8" y1="3.25" x2="8" y2="2"/>
+    <line x1="11.358757210636101" y1="4.6412427893639" x2="12.242640687119286" y2="3.7573593128807152"/>
+    <line x1="12.75" y1="8" x2="14" y2="8"/>
+    <line x1="11.358757210636101" y1="11.3587572106361" x2="12.242640687119286" y2="12.242640687119284"/>
+    <line x1="8" y1="12.75" x2="8" y2="14"/>
+    <line x1="4.6412427893639" y1="11.358757210636101" x2="3.7573593128807152" y2="12.242640687119286"/>
+    <line x1="3.25" y1="8" x2="2" y2="8"/>
+    <line x1="4.641242789363899" y1="4.6412427893639" x2="3.7573593128807143" y2="3.7573593128807152"/>
+  </g>
+</svg> </span>
         </button>
     </nav>
     <div class="container">
         <div class="header">
-            <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="切换夜间模式" title="切换夜间模式">🌙</button>
-            <h1>📉 股票计算器</h1>
+            <h1><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <line x1="3.5" y1="5" x2="3.5" y2="12"/>
+    <line x1="1.75" y1="10" x2="3.5" y2="10"/>
+    <line x1="3.5" y1="6.5" x2="5.25" y2="6.5"/>
+    <line x1="8" y1="2.5" x2="8" y2="9.5"/>
+    <line x1="6.25" y1="8.5" x2="8" y2="8.5"/>
+    <line x1="8" y1="4" x2="9.75" y2="4"/>
+    <line x1="12.5" y1="6" x2="12.5" y2="13.5"/>
+    <line x1="10.75" y1="7.5" x2="12.5" y2="7.5"/>
+    <line x1="12.5" y1="12" x2="14.25" y2="12"/>
+  </g>
+</svg> 股票计算器</h1>
             <p>加仓减仓成本 · 补仓反推 · 股息率分析</p>
         </div>
 
         <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('positionMode')">↕️ 加仓/减仓成本</button>
-            <button class="tab-btn" onclick="switchTab('targetMode')">🎯 目标成本反推</button>
-            <button class="tab-btn" onclick="switchTab('batchMode')">📝 分批交易模拟</button>
-            <button class="tab-btn" onclick="switchTab('dividendMode')">💰 股息率计算</button>
+            <button class="tab-btn active" onclick="switchTab('positionMode')"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(90 8 8)">
+    <line x1="2.5" y1="8" x2="13.5" y2="8"/>
+    <path d="M5.75 4.75 L2.5 8 L5.75 11.25"/>
+    <path d="M10.25 4.75 L13.5 8 L10.25 11.25"/>
+  </g>
+</svg> 加仓/减仓成本</button>
+            <button class="tab-btn" onclick="switchTab('targetMode')"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <circle cx="8" cy="8" r="6"/>
+    <circle cx="8" cy="8" r="3.25"/>
+    <circle cx="8" cy="8" r="0.845" fill="currentColor" stroke="none"/>
+  </g>
+</svg> 目标成本反推</button>
+            <button class="tab-btn" onclick="switchTab('batchMode')"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <rect x="3" y="3" width="10" height="11" rx="2"/>
+    <line x1="5.5" y1="1.75" x2="5.5" y2="4.5"/>
+    <line x1="8" y1="1.75" x2="8" y2="4.5"/>
+    <line x1="10.5" y1="1.75" x2="10.5" y2="4.5"/>
+    <line x1="5.25" y1="7.5" x2="10.75" y2="7.5"/>
+    <line x1="5.25" y1="10.5" x2="9" y2="10.5"/>
+  </g>
+</svg> 分批交易模拟</button>
+            <button class="tab-btn" onclick="switchTab('dividendMode')"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <circle cx="6" cy="6" r="4.25"/>
+    <circle cx="6" cy="6" r="1.75"/>
+    <path d="M12.15 6.3 A4.25 4.25 0 1 1 6.3 12.15"/>
+  </g>
+</svg> 股息率计算</button>
         </div>
 
         <!-- Tab 1: 加仓/减仓成本 -->
@@ -535,7 +589,16 @@
                 </div>
             </div>
 
-            <button class="action-btn" onclick="calculatePositionMode()">🚀 计算调整后成本</button>
+            <button class="action-btn" onclick="calculatePositionMode()"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <rect x="3" y="1.75" width="10" height="12.5" rx="2"/>
+    <line x1="5.5" y1="4.75" x2="10.5" y2="4.75"/>
+    <circle cx="6" cy="8.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="10" cy="8.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="6" cy="11.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="10" cy="11.5" r="0.845" fill="currentColor" stroke="none"/>
+  </g>
+</svg> 计算调整后成本</button>
 
             <div id="pm_errorMsg" class="error-msg"></div>
 
@@ -592,7 +655,16 @@
                 </div>
             </div>
 
-            <button class="action-btn" onclick="calculateTargetMode()">🚀 计算补仓方案</button>
+            <button class="action-btn" onclick="calculateTargetMode()"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <rect x="3" y="1.75" width="10" height="12.5" rx="2"/>
+    <line x1="5.5" y1="4.75" x2="10.5" y2="4.75"/>
+    <circle cx="6" cy="8.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="10" cy="8.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="6" cy="11.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="10" cy="11.5" r="0.845" fill="currentColor" stroke="none"/>
+  </g>
+</svg> 计算补仓方案</button>
 
             <div id="tm_errorMsg" class="error-msg"></div>
 
@@ -646,7 +718,16 @@
                 </div>
             </div>
 
-            <h3 class="section-title">📝 加减仓计划</h3>
+            <h3 class="section-title"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <rect x="3" y="3" width="10" height="11" rx="2"/>
+    <line x1="5.5" y1="1.75" x2="5.5" y2="4.5"/>
+    <line x1="8" y1="1.75" x2="8" y2="4.5"/>
+    <line x1="10.5" y1="1.75" x2="10.5" y2="4.5"/>
+    <line x1="5.25" y1="7.5" x2="10.75" y2="7.5"/>
+    <line x1="5.25" y1="10.5" x2="9" y2="10.5"/>
+  </g>
+</svg> 加减仓计划</h3>
             <div class="batch-table-container">
                 <table class="batch-table" id="batchTable">
                     <thead>
@@ -735,7 +816,16 @@
                 </div>
             </div>
 
-            <button class="action-btn" onclick="calculateDividendMode()">🚀 计算股息率</button>
+            <button class="action-btn" onclick="calculateDividendMode()"><svg class="stock-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round">
+  <g>
+    <rect x="3" y="1.75" width="10" height="12.5" rx="2"/>
+    <line x1="5.5" y1="4.75" x2="10.5" y2="4.75"/>
+    <circle cx="6" cy="8.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="10" cy="8.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="6" cy="11.5" r="0.845" fill="currentColor" stroke="none"/>
+    <circle cx="10" cy="11.5" r="0.845" fill="currentColor" stroke="none"/>
+  </g>
+</svg> 计算股息率</button>
 
             <div id="dm_errorMsg" class="error-msg"></div>
 
@@ -1257,7 +1347,7 @@
         }
 
         function showError(el, msg) {
-            el.innerText = "⚠️ " + msg;
+            el.innerText = msg;
             el.style.display = 'block';
         }
 

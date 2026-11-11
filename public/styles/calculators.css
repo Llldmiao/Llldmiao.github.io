@@ -226,3 +226,42 @@ body[data-calculator] {
 @media (prefers-reduced-motion: reduce) {
   [data-calculator] :is(.tab-content, .result-fade-in) { animation: none; }
 }
+
+[data-calculator="stock"] .stock-icon {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  vertical-align: -0.2em;
+}
+
+[data-calculator="stock"] :is(.header h1, .section-title, .tab-btn, .action-btn) {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+[data-calculator="stock"] :is(.tab-btn, .action-btn) {
+  justify-content: center;
+}
+
+[data-calculator="stock"] .header h1 .stock-icon {
+  width: 0.85em;
+  height: 0.85em;
+  color: var(--notebook-accent);
+}
+
+[data-calculator="stock"] .section-title .stock-icon {
+  color: var(--notebook-accent);
+}
+
+[data-calculator="stock"] .error-msg::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-inline-end: 6px;
+  vertical-align: -0.2em;
+  background: currentColor;
+  mask: url("/icons/stock/alert.svg") center / contain no-repeat;
+}
