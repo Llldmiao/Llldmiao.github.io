@@ -20,7 +20,7 @@ const navigation = `    <nav class="calculator-nav" aria-label="工具导航">
     </nav>
 `;
 
-export async function syncCalculator({ tool, slug, filename, sourceOverride, transformDocument = (document) => document }) {
+export async function syncCalculator({ tool, slug, filename, sourceOverride, share, transformDocument = (document) => document }) {
   const sourcePath = sourceOverride ?? resolve(repoRoot, "../../financial-tools", filename);
   const targetPath = resolve(repoRoot, "public/tools", slug, "index.html");
   const source = await readFile(sourcePath, "utf8");
@@ -29,8 +29,30 @@ export async function syncCalculator({ tool, slug, filename, sourceOverride, tra
     throw new Error(`Cannot add site theme to ${sourcePath}: expected head and body tags`);
   }
 
+  const site = "https://llldmiao.github.io";
+  const url = `${site}/tools/${slug}/`;
+  const image = `${site}/images/share/${slug}.png`;
+  const tags = [
+    ["name", "description", share.description],
+    ["property", "og:type", "website"],
+    ["property", "og:url", url],
+    ["property", "og:title", share.title],
+    ["property", "og:description", share.description],
+    ["property", "og:image", image],
+    ["property", "og:image:alt", share.title],
+    ["name", "twitter:card", "summary_large_image"],
+    ["name", "twitter:title", share.title],
+    ["name", "twitter:description", share.description],
+    ["name", "twitter:image", image],
+    ["name", "twitter:image:alt", share.title]
+  ].map(([attribute, name, value]) => {
+    const content = value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+    return `    <meta ${attribute}="${name}" content="${content}">
+`;
+  }).join("");
+
   const themedDocument = source
-    .replace("</head>", head + "</head>")
+    .replace("</head>", head + tags + "</head>")
     .replace("<body>", `<body data-calculator="${tool}">\n${navigation.trimEnd()}`)
     .replace("</body>", '    <script src="/scripts/site.js"></script>\n</body>');
   const document = await transformDocument(themedDocument);

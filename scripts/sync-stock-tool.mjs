@@ -24,6 +24,10 @@ await syncCalculator({
   tool: "stock",
   slug: "stock-cost-calculator",
   filename: "stock_cost_calculator.html",
+  share: {
+    title: "股票计算器 | Llldmiao",
+    description: "计算加仓或减仓后的持仓成本，反推目标成本，模拟分批交易并估算股息率。"
+  },
   sourceOverride: process.env.STOCK_TOOL_SOURCE,
   transformDocument(document) {
     return document
