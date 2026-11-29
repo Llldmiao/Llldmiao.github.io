@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Notebook from "@/components/home/Notebook";
+import SelectionFrame from "@/components/home/SelectionFrame.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import "@/styles/looseleaf.css";
 import "@/styles/home.css";
@@ -23,4 +24,5 @@ const notes = (await getCollection("notes"))
 
 <BaseLayout>
   <Notebook projects={projects} notes={notes} client:load />
+  <SelectionFrame />
 </BaseLayout>

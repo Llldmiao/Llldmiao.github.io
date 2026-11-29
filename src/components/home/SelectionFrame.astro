@@ -1,0 +1,75 @@
+<!-- Native text selection, with a decorative drawing frame inspired by imdaryl.com. -->
+<svg class="selection-frame" aria-hidden="true" focusable="false">
+  <path fill="none" />
+  <text text-anchor="middle" />
+</svg>
+
+<script>
+  const overlay = document.querySelector<SVGSVGElement>(".selection-frame")!;
+  const scope = document.querySelector(".notebook")!;
+  const path = overlay.querySelector("path")!;
+  const label = overlay.querySelector("text")!;
+  const desktop = matchMedia("(hover: hover) and (pointer: fine)");
+  let frame = 0;
+
+  function render() {
+    frame = 0;
+    overlay.classList.remove("is-visible");
+    const selection = getSelection();
+    if (!desktop.matches || !selection || selection.isCollapsed || !selection.rangeCount) return;
+    const range = selection.getRangeAt(0);
+    if (!scope.contains(range.startContainer) || !scope.contains(range.endContainer)) return;
+    // Measure only selected text, not the full boxes of intervening elements.
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+    const piece = document.createRange();
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent?.trim() || !range.intersectsNode(node)) continue;
+      if (node.parentElement?.closest('input, textarea, [contenteditable], [aria-hidden="true"], .selection-frame')) continue;
+      piece.selectNodeContents(node);
+      if (node === range.startContainer) piece.setStart(node, range.startOffset);
+      if (node === range.endContainer) piece.setEnd(node, range.endOffset);
+      for (const rect of piece.getClientRects()) {
+        if (!rect.width || !rect.height) continue;
+        left = Math.min(left, rect.left); top = Math.min(top, rect.top);
+        right = Math.max(right, rect.right); bottom = Math.max(bottom, rect.bottom);
+      }
+    }
+    if (!Number.isFinite(left) || bottom < 0 || top > innerHeight) return;
+    const width = Math.round(right - left), height = Math.round(bottom - top);
+    left = Math.round(left) - 2; top = Math.round(top) - 2;
+    right = Math.round(right) + 2; bottom = Math.round(bottom) + 2;
+    // Slightly uneven strokes echo the notebook's hand-drawn outlines.
+    const midX = (left + right) / 2, midY = (top + bottom) / 2;
+    let d = `M ${left - 2} ${top} Q ${midX} ${top - .7} ${right + 2} ${top}
+      M ${right} ${top - 2} Q ${right + .6} ${midY} ${right} ${bottom + 2}
+      M ${right + 2} ${bottom} Q ${midX} ${bottom + .7} ${left - 2} ${bottom}
+      M ${left} ${bottom + 2} Q ${left - .6} ${midY} ${left} ${top - 2}`;
+    for (const [x, y] of [[left, top], [right, top], [right, bottom], [left, bottom]]) {
+      d += ` M ${x - 2} ${y - 2} h 4 v 4 h -4 Z`;
+    }
+    path.setAttribute("d", d);
+    label.textContent = `${width} × ${height}`;
+    label.setAttribute("x", String(Math.max(45, Math.min(innerWidth - 45, midX))));
+    label.setAttribute("y", String(bottom + 18 < innerHeight ? bottom + 14 : Math.max(12, top - 8)));
+    overlay.classList.add("is-visible");
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+  document.addEventListener("selectionchange", schedule);
+  window.addEventListener("scroll", schedule, { passive: true, capture: true });
+  window.addEventListener("resize", schedule);
+  desktop.addEventListener("change", schedule);
+  const observer = new ResizeObserver(schedule);
+  observer.observe(scope);
+  document.fonts.ready.then(schedule);
+  document.addEventListener("astro:before-swap", () => {
+    document.removeEventListener("selectionchange", schedule);
+    window.removeEventListener("scroll", schedule, true);
+    window.removeEventListener("resize", schedule);
+    desktop.removeEventListener("change", schedule);
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+  }, { once: true });
+</script>
