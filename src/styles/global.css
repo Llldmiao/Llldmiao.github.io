@@ -1,7 +1,25 @@
 .notebook {
+  --font-body: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --text-small: 0.875rem;
+  --text-description: 0.9375rem;
+  --text-reading: clamp(1rem, 0.9375rem + 0.2vw, 1.0625rem);
   width: min(1120px, calc(100% - clamp(32px, 8vw, 112px)));
   margin-inline: auto;
+  font-family: var(--font-body);
+  text-autospace: normal;
+  line-break: strict;
 }
+
+.notebook :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.notebook :is(p, li) {
+  text-wrap: pretty;
+}
+
+.notebook-phrase { white-space: nowrap; }
 
 .notebook a:not([data-slot="button"]):hover {
   color: var(--notebook-accent);
@@ -31,7 +49,7 @@
 }
 
 .notebook-brand-name {
-  font: 600 0.88rem/1.2 system-ui, sans-serif;
+  font: 600 var(--text-small)/1.4 var(--font-body);
 }
 
 .notebook-nav {
@@ -43,7 +61,8 @@
 
 .notebook-nav a {
   padding-block: 6px;
-  font-size: 0.95rem;
+  font-size: var(--text-description);
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -94,8 +113,9 @@
   .notebook-brand-name { display: none; }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
   .notebook-header { gap: 8px; }
+  .notebook-brand { font-size: 1.125rem; }
   .notebook-nav { gap: 8px; }
-  .notebook-nav a { font-size: 0.88rem; }
+  .notebook-nav a { font-size: var(--text-small); }
 }

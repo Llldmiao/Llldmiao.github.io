@@ -87,7 +87,7 @@ export default function Notebook({ projects, notes }: { projects: Project[]; not
             <h1 id="hero-title">冷冷冷的<span className="notebook-mark">喵</span></h1>
             <p className="notebook-signature">Llldmiao</p>
             <p className="notebook-intro">
-              我把碎片化的兴趣做成能反复使用的工具：AI agents、A 股数据、浏览器效率、个人知识系统，以及一点点让日常工作更顺手的界面。
+              我把碎片化的兴趣做成能反复使用的工具：<span className="notebook-phrase">AI agents</span>、<span className="notebook-phrase">A 股数据</span>、浏览器效率、<span className="notebook-phrase">个人知识系统</span>，以及一点点让日常工作更顺手的界面。
             </p>
             <div className="notebook-actions">
               <Button asChild size="lg"><a href="#projects">看项目</a></Button>
