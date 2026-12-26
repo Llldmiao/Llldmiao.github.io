@@ -285,53 +285,79 @@
         }
 
         .chart {
-            width: 100%;
-            height: 300px;
-            position: relative;
+            overflow-x: auto;
         }
 
         .bar-chart {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-around;
-            height: 100%;
-            padding: 10px 0;
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: minmax(max-content, 1fr);
+            gap: 10px;
+            height: 300px;
+            /* 为最高柱的金额预留空间。 */
+            padding-top: 2em;
+            font-size: 0.875rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .bar-group {
+            display: grid;
+            grid-template-rows: 1fr auto;
+            align-items: end;
+            row-gap: 6px;
+            text-align: center;
         }
 
         .bar {
-            flex: 1;
+            grid-area: 1 / 1;
+            height: var(--size);
             background: linear-gradient(to top, #667eea, #764ba2);
-            margin: 0 5px;
             border-radius: 5px 5px 0 0;
-            position: relative;
-            transition: all 0.3s;
-            min-width: 30px;
         }
 
-        .bar:hover {
+        .bar-group:hover .bar {
             opacity: 0.8;
-            transform: translateY(-5px);
         }
 
         .bar-label {
-            position: absolute;
-            bottom: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.9em;
+            grid-row: 2;
             color: #666;
-            white-space: nowrap;
         }
 
         .bar-value {
-            position: absolute;
-            top: -25px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.85em;
+            grid-area: 1 / 1;
+            position: relative;
+            bottom: var(--size);
+            padding-bottom: 4px;
             font-weight: 600;
             color: #333;
-            white-space: nowrap;
+        }
+
+        /* 空间不足时按行展示，年份和金额分别对齐。 */
+        .bar-chart.horizontal {
+            grid-auto-flow: row;
+            grid-template-columns: max-content minmax(0, 1fr) max-content;
+            height: auto;
+            padding-top: 0;
+            align-items: center;
+        }
+
+        .horizontal .bar-group { display: contents; }
+        .horizontal .bar-label { grid-row: auto; }
+
+        .horizontal .bar {
+            grid-area: auto;
+            width: var(--size);
+            height: 1em;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .horizontal .bar-value {
+            grid-area: auto;
+            position: static;
+            padding-bottom: 0;
+            text-align: right;
         }
 
         .warning {
@@ -490,25 +516,6 @@
                 margin-bottom: 15px !important;
             }
 
-            .chart {
-                height: 250px;
-            }
-
-            .bar {
-                margin: 0 2px;
-                min-width: 20px;
-            }
-
-            .bar-label {
-                font-size: 0.75em;
-                bottom: -20px;
-            }
-
-            .bar-value {
-                font-size: 0.7em;
-                top: -20px;
-            }
-
             .warning {
                 padding: 12px;
                 margin-top: 15px;
@@ -563,23 +570,6 @@
             .timeline-item .growth {
                 grid-row: 3;
                 grid-column: 1;
-            }
-
-            .chart {
-                height: 200px;
-            }
-
-            .bar {
-                margin: 0 1px;
-                min-width: 15px;
-            }
-
-            .bar-label {
-                font-size: 0.65em;
-            }
-
-            .bar-value {
-                font-size: 0.6em;
             }
         }
     </style>
@@ -715,7 +705,7 @@
             </div>
         </div>
 
-        <div style="padding: 0 30px 30px 30px;">
+        <div style="padding: 0 clamp(14px, 3vw, 30px) 30px;">
             <div class="chart-container">
                 <h3 style="margin-bottom: 20px; color: #333;">📊 资产增长可视化</h3>
                 <div class="chart">
@@ -960,33 +950,53 @@
             drawChart(timeline);
         }
 
+        const chart = document.getElementById('barChart');
+
+        function fitChart() {
+            // 重新计算或调整宽度后，根据实际文字宽度决定图表方向。
+            chart.classList.remove('horizontal');
+            if (chart.scrollWidth > chart.clientWidth) {
+                chart.classList.add('horizontal');
+            }
+        }
+
+        let chartWidth;
+        new ResizeObserver(([entry]) => {
+            if (entry.contentRect.width !== chartWidth) {
+                chartWidth = entry.contentRect.width;
+                fitChart();
+            }
+        }).observe(chart);
+
         function drawChart(timeline) {
-            const chartContainer = document.getElementById('barChart');
-            chartContainer.innerHTML = '';
+            chart.replaceChildren();
+            const maxAsset = Math.max(0, ...timeline.map(t => t.asset));
 
-            const maxAsset = Math.max(...timeline.map(t => t.asset));
-            const chartData = timeline.length > 15 ? 
-                timeline.filter((_, index) => index % 2 === 0) : // 如果数据太多，每隔一个显示
-                timeline;
+            timeline.forEach((item, index) => {
+                // 长期模拟隔年展示，始终保留最后一年。
+                if (timeline.length > 15 && index % 2 && index !== timeline.length - 1) return;
 
-            chartData.forEach(item => {
-                const bar = document.createElement('div');
-                bar.className = 'bar';
-                const heightPercent = (item.asset / maxAsset) * 100;
-                bar.style.height = heightPercent + '%';
+                const group = document.createElement('div');
+                group.className = 'bar-group';
+                const percent = maxAsset > 0 ? Math.max(0, item.asset) / maxAsset * 100 : 0;
+                // 长周期下，正值柱条至少显示一个像素。
+                group.style.setProperty('--size', percent > 0 ? `max(1px, ${percent}%)` : '0%');
 
                 const label = document.createElement('div');
                 label.className = 'bar-label';
                 label.textContent = '第' + item.year + '年';
 
+                const bar = document.createElement('div');
+                bar.className = 'bar';
+
                 const value = document.createElement('div');
                 value.className = 'bar-value';
                 value.textContent = item.asset.toFixed(1) + '万';
 
-                bar.appendChild(label);
-                bar.appendChild(value);
-                chartContainer.appendChild(bar);
+                group.append(label, bar, value);
+                chart.appendChild(group);
             });
+            fitChart();
         }
 
         // 页面加载时自动计算一次

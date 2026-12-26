@@ -184,7 +184,7 @@ body[data-calculator] {
   color: var(--ll-ink);
 }
 
-[data-calculator] :is(.timeline-item, .detail-item, #targetAssetInfo) {
+[data-calculator] :is(.timeline-item, .detail-item, #targetAssetInfo, .chart-container) {
   background: var(--ll-slip);
   border: 1px solid var(--notebook-rule);
   border-radius: var(--notebook-radius);
