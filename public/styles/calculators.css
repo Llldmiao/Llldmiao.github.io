@@ -23,7 +23,7 @@ body[data-calculator] {
   padding: 0 clamp(12px, 4vw, 44px) clamp(24px, 5vw, 52px);
   background: var(--ll-paper);
   color: var(--ll-ink);
-  font: 1rem/1.55 system-ui, sans-serif;
+  font: 1rem/1.55 var(--font-body, system-ui, sans-serif);
 }
 
 .calculator-nav {
@@ -96,8 +96,6 @@ body[data-calculator] {
   border-radius: var(--notebook-radius);
   background: var(--ll-paper);
 }
-
-[data-calculator="wealth"] .result-section { padding: clamp(12px, 2.6vw, 25px); }
 
 [data-calculator] :is(input:not([type="checkbox"]), select) {
   min-width: 0;
@@ -178,6 +176,8 @@ body[data-calculator] {
 [data-calculator] .tab-btn.active::after { content: none; }
 
 [data-calculator="wealth"] .result-card {
+  padding: clamp(18px, 2vw, 24px);
+  margin-bottom: 20px;
   background: color-mix(in srgb, var(--ll-hi) 23%, var(--ll-slip));
   border: 1px solid var(--notebook-outline);
   border-radius: var(--notebook-radius);
@@ -209,12 +209,192 @@ body[data-calculator] {
 
 [data-calculator] .warning h4 { color: var(--notebook-warning); }
 
-[data-calculator="wealth"] :is(.input-section > h2, #targetAssetInfo > h3, .chart-container > h3) { color: var(--ll-ink) !important; }
-[data-calculator="wealth"] #targetAssetInfo { background: var(--ll-slip) !important; box-shadow: none !important; }
-[data-calculator="wealth"] #targetAssetInfo [style*="color: #666"] { color: var(--ll-ink-muted) !important; }
-[data-calculator="wealth"] :is(#startAsset, #targetAsset) { color: var(--notebook-accent) !important; }
-[data-calculator="wealth"] #actualAsset { color: var(--notebook-down) !important; }
-[data-calculator="wealth"] #investmentReturn { color: var(--notebook-up) !important; }
+/* Wealth calculator — typography shared with the notebook pages. */
+body[data-calculator="wealth"] {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+}
+
+[data-calculator="wealth"] .calculator-nav {
+  font-size: var(--text-description);
+  font-weight: 500;
+}
+
+[data-calculator="wealth"] .header { background-image: none; }
+
+.calculator-kicker {
+  color: var(--notebook-accent);
+  font: 700 0.8125rem/1.5 var(--notebook-hand);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+[data-calculator="wealth"] .header h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+[data-calculator="wealth"] .header p {
+  font-size: var(--text-reading);
+  line-height: 1.75;
+}
+
+[data-calculator="wealth"] .content { align-items: start; }
+
+[data-calculator="wealth"] :is(.input-section, .result-section) {
+  padding: clamp(12px, 2.6vw, 25px);
+}
+
+[data-calculator="wealth"] :is(h2, h3, h4) {
+  color: var(--ll-ink) !important;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+[data-calculator="wealth"] .input-section h2 {
+  margin-bottom: 20px !important;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+[data-calculator="wealth"] .input-group { margin-bottom: 20px; }
+
+[data-calculator="wealth"] .input-group label {
+  margin-bottom: 6px;
+  font-size: var(--text-description);
+  line-height: 1.5;
+}
+
+[data-calculator="wealth"] :is(.input-group input, .input-group select, .calculate-btn) {
+  font: 500 1rem/1.5 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-calculator="wealth"] .input-group :is(input:not([type="checkbox"]), select) {
+  min-height: 44px;
+  padding: 9px 12px;
+  transition-property: border-color, box-shadow;
+}
+
+[data-calculator="wealth"] .calculate-btn { font-weight: 600; }
+
+[data-calculator="wealth"] :is(.input-group .unit, .warning ul) {
+  font-size: var(--text-small);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+[data-calculator="wealth"] .result-card h2 {
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+
+[data-calculator="wealth"] .result-card .big-number {
+  margin: 8px 0;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+[data-calculator="wealth"] .result-card .subtitle {
+  color: var(--ll-ink-muted);
+  font-size: var(--text-description);
+  opacity: 1;
+}
+
+[data-calculator="wealth"] h3 {
+  margin-bottom: 14px !important;
+  font-size: 1.125rem !important;
+}
+
+/* Override the standalone calculator's inline sizes in the published theme. */
+[data-calculator="wealth"] #targetAssetInfo {
+  background: var(--ll-slip) !important;
+  border-radius: var(--notebook-radius) !important;
+  box-shadow: none !important;
+}
+
+[data-calculator="wealth"] #targetAssetInfo > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px 12px !important;
+}
+
+[data-calculator="wealth"] #targetAssetInfo > div > div > div:first-child {
+  color: var(--ll-ink-muted) !important;
+  font-size: var(--text-small) !important;
+}
+
+[data-calculator="wealth"] #targetAssetInfo :is(#startAsset, #targetAsset, #actualAsset, #investmentReturn) {
+  color: var(--ll-ink) !important;
+  font-size: clamp(1rem, 1.7vw, 1.25rem) !important;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+[data-calculator="wealth"] #targetAssetInfo :is(#actualAsset, #investmentReturn) { color: var(--notebook-accent) !important; }
+
+[data-calculator="wealth"] .timeline {
+  border: 0;
+  padding: 0;
+}
+
+[data-calculator="wealth"] #timelineContent .timeline-item {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin: 0;
+  padding: 11px 0;
+  border: 0;
+  border-top: 1px solid var(--notebook-rule);
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+
+[data-calculator="wealth"] .timeline-item :is(.year, .growth) {
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+[data-calculator="wealth"] .timeline-item .asset {
+  flex: 1 0 auto;
+  max-width: 100%;
+  text-align: right;
+  font-size: var(--text-description);
+  font-weight: 600;
+}
+
+[data-calculator="wealth"] .timeline-item .growth {
+  flex: none;
+  min-width: max(30%, 5.5rem);
+  max-width: 100%;
+  margin-left: auto;
+  text-align: right;
+}
+
+[data-calculator="wealth"] .bar-value { color: var(--ll-ink); }
+
+@media (max-width: 380px) {
+  [data-calculator="wealth"] #timelineContent .timeline-item { column-gap: 5px; }
+  [data-calculator="wealth"] .timeline-item .asset { font-size: var(--text-small); }
+  [data-calculator="wealth"] .calculator-brand { font-size: 1.125rem; }
+  [data-calculator="wealth"] .calculator-nav { gap: 12px; }
+  [data-calculator="wealth"] #targetAssetInfo > div { grid-template-columns: 1fr !important; }
+  [data-calculator="wealth"] #targetAssetInfo > div > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+}
+
 [data-calculator="stock"] #tm_resultSection .result-card > [style*="color: #888"] { color: var(--ll-ink-muted) !important; }
 
 @media (max-width: 650px) {

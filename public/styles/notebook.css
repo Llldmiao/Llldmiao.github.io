@@ -50,6 +50,26 @@
 }
 
 
+.notebook,
+body[data-calculator="wealth"] {
+  --font-body: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --text-small: 0.875rem;
+  --text-description: 0.9375rem;
+  --text-reading: clamp(1rem, 0.9375rem + 0.2vw, 1.0625rem);
+  font-family: var(--font-body);
+  text-autospace: normal;
+  line-break: strict;
+}
+
+:is(.notebook, [data-calculator="wealth"]) :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+:is(.notebook, [data-calculator="wealth"]) :is(p, li) {
+  text-wrap: pretty;
+}
+
 * { box-sizing: border-box; }
 
 html { background: var(--ll-paper); }

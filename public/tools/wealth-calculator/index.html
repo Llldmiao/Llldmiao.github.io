@@ -601,13 +601,14 @@
     </nav>
     <div class="container">
         <div class="header">
-            <h1>💰 资产增长计算器</h1>
+            <span class="calculator-kicker" lang="en">Wealth calculator</span>
+            <h1>资产增长计算器</h1>
             <p>规划您的财富之路，预测未来资产增长</p>
         </div>
 
         <div class="content">
             <div class="input-section">
-                <h2 style="margin-bottom: 25px; color: #333;">📊 输入参数</h2>
+                <h2 style="margin-bottom: 25px; color: #333;">输入参数</h2>
                 
                 <div class="input-group">
                     <label for="initialAsset">初始资产（万元）</label>
@@ -666,18 +667,18 @@
                     <div class="unit">预测未来多少年</div>
                 </div>
 
-                <button class="calculate-btn" onclick="calculate()">🚀 开始计算</button>
+                <button class="calculate-btn" onclick="calculate()">开始计算</button>
             </div>
 
             <div class="result-section">
                 <div class="result-card">
-                    <h2>🎯 达成目标所需时间</h2>
+                    <h2>达成目标所需时间</h2>
                     <div class="big-number" id="yearsNeeded">-</div>
                     <div class="subtitle" id="targetTimeSubtitle">后资产将达到目标</div>
                 </div>
 
                 <div id="targetAssetInfo" style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;">
-                    <h3 style="color: #333; margin-bottom: 15px;">📈 目标达成详情</h3>
+                    <h3 style="color: #333; margin-bottom: 15px;">目标达成详情</h3>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div>
                             <div style="color: #666; font-size: 0.9em;">初始资产</div>
@@ -699,7 +700,7 @@
                 </div>
 
                 <div class="timeline">
-                    <h3>📅 逐年资产增长明细</h3>
+                    <h3>逐年资产增长明细</h3>
                     <div id="timelineContent"></div>
                 </div>
             </div>
@@ -707,14 +708,14 @@
 
         <div style="padding: 0 clamp(14px, 3vw, 30px) 30px;">
             <div class="chart-container">
-                <h3 style="margin-bottom: 20px; color: #333;">📊 资产增长可视化</h3>
+                <h3 style="margin-bottom: 20px; color: #333;">资产增长可视化</h3>
                 <div class="chart">
                     <div class="bar-chart" id="barChart"></div>
                 </div>
             </div>
 
             <div class="warning">
-                <h4>⚠️ 重要提示</h4>
+                <h4>重要提示</h4>
                 <ul>
                     <li>本计算器仅供参考，实际投资收益会受市场波动影响</li>
                     <li>高年化收益率（如50%）在实际市场中很难持续实现</li>

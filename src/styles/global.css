@@ -1,22 +1,6 @@
 .notebook {
-  --font-body: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --text-small: 0.875rem;
-  --text-description: 0.9375rem;
-  --text-reading: clamp(1rem, 0.9375rem + 0.2vw, 1.0625rem);
   width: min(1120px, calc(100% - clamp(32px, 8vw, 112px)));
   margin-inline: auto;
-  font-family: var(--font-body);
-  text-autospace: normal;
-  line-break: strict;
-}
-
-.notebook :is(h1, h2, h3, h4) {
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-
-.notebook :is(p, li) {
-  text-wrap: pretty;
 }
 
 .notebook-phrase { white-space: nowrap; }
