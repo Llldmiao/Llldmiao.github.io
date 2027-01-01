@@ -274,9 +274,11 @@ body[data-calculator="wealth"] {
 
 [data-calculator="wealth"] .input-group :is(input:not([type="checkbox"]), select) {
   min-height: 44px;
-  padding: 9px 12px;
+  padding-block: 9px;
   transition-property: border-color, box-shadow;
 }
+
+[data-calculator="wealth"] .input-group input:not([type="checkbox"]) { padding-inline: 12px; }
 
 [data-calculator="wealth"] .calculate-btn { font-weight: 600; }
 

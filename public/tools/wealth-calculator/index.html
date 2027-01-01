@@ -640,10 +640,10 @@
                     <div class="duration-control">
                         <input type="number" id="contributionDuration" value="10" step="1" min="0"
                                oninput="markContributionDurationEdited()" onkeypress="handleEnterKey(event)">
-                        <select id="contributionDurationUnit" onchange="markContributionDurationEdited()">
+                        <span class="notebook-select"><select id="contributionDurationUnit" aria-label="新增持续时间单位" onchange="markContributionDurationEdited()">
                             <option value="years" selected>年</option>
                             <option value="months">月</option>
-                        </select>
+                        </select></span>
                     </div>
                     <div class="unit" id="contributionDurationHint">默认跟随模拟年数（共 120 个月）</div>
                 </div>

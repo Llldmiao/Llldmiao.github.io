@@ -52,6 +52,7 @@ export async function syncCalculator({ tool, slug, filename, sourceOverride, sha
   }).join("");
 
   const themedDocument = source
+    .replace(/<select\b(?![^>]*\bmultiple\b)[^>]*>[\s\S]*?<\/select>/gi, '<span class="notebook-select">$&</span>')
     .replace("</head>", head + tags + "</head>")
     .replace("<body>", `<body data-calculator="${tool}">\n${navigation.trimEnd()}`)
     .replace("</body>", '    <script src="/scripts/site.js"></script>\n</body>');

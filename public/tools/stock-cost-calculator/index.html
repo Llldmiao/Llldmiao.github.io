@@ -817,13 +817,13 @@
                     <div class="input-note">用于计算总股息收入</div>
                 </div>
                 <div class="input-group">
-                    <label>年分红次数</label>
-                    <select id="dm_frequency" onchange="calculateDividendMode()">
+                    <label for="dm_frequency">年分红次数</label>
+                    <span class="notebook-select"><select id="dm_frequency" onchange="calculateDividendMode()">
                         <option value="1">1次/年</option>
                         <option value="2" selected>2次/年（半年报）</option>
                         <option value="4">4次/年（季报）</option>
                         <option value="12">12次/年（月度）</option>
-                    </select>
+                    </select></span>
                     <div class="input-note">用于计算年化股息率</div>
                 </div>
             </div>

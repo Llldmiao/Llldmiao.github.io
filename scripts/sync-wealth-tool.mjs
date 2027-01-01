@@ -11,6 +11,7 @@ await syncCalculator({
   sourceOverride: process.env.WEALTH_TOOL_SOURCE,
   transformDocument(document) {
     return document
+      .replace('<select id="contributionDurationUnit"', '<select id="contributionDurationUnit" aria-label="新增持续时间单位"')
       .replace(/(<(?:h[1-4]|button)\b[^>]*>)(?:💰|📊|🎯|📈|📅|⚠️|🚀)\s*/gu, "$1")
       .replace("<h1>", '<span class="calculator-kicker" lang="en">Wealth calculator</span>\n            <h1>');
   }

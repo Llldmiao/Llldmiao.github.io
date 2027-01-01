@@ -62,13 +62,15 @@ export default function Details({ plan, bullet }: { plan: Plan; bullet: boolean 
       {count > 1 && (
         <nav className="loan-pages" aria-label="还款明细翻页">
           <button className="loan-outline" disabled={!index} onClick={() => navigate(index - 1)}>上一页</button>
-          <select value={index} aria-label="跳转到还款区间" onChange={e => navigate(Number(e.target.value))}>
-            {Array.from({ length: count }, (_, i) => {
-              const first = i * perPage;
-              const last = Math.min(rows.length - 1, first + perPage - 1);
-              return <option key={first} value={i}>{period(rows[first])}{first < last && " – " + period(rows[last])}</option>;
-            })}
-          </select>
+          <span className="notebook-select">
+            <select value={index} aria-label="跳转到还款区间" onChange={e => navigate(Number(e.target.value))}>
+              {Array.from({ length: count }, (_, i) => {
+                const first = i * perPage;
+                const last = Math.min(rows.length - 1, first + perPage - 1);
+                return <option key={first} value={i}>{period(rows[first])}{first < last && " – " + period(rows[last])}</option>;
+              })}
+            </select>
+          </span>
           <button className="loan-outline" disabled={index === count - 1} onClick={() => navigate(index + 1)}>下一页</button>
         </nav>
       )}

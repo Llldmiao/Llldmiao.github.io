@@ -31,6 +31,7 @@ await syncCalculator({
   sourceOverride: process.env.STOCK_TOOL_SOURCE,
   transformDocument(document) {
     return document
+      .replace("<label>年分红次数</label>", '<label for="dm_frequency">年分红次数</label>')
       .replace(/^[ \t]*<button\b[^>]*\bid="themeToggle"[^>]*>[^<]*<\/button>\r?\n/m, "")
       .replace(/>(📉|↕️|🎯|📝|💰|🚀|☾|☀)\s*/gu, (_, emoji) => `>${icons[emoji]} `)
       .replace('el.innerText = "⚠️ " + msg;', "el.innerText = msg;");
