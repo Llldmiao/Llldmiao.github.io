@@ -88,10 +88,15 @@ function TermField({ form, input, update }: Props) {
       <div className="loan-line">
         <label htmlFor="years">贷款期限</label>
         <div className="loan-inline">
-          <select id="years" value={full ? years : ""} onChange={event => setYears(Number(event.target.value))}>
-            {!full && <option value="" disabled>自定义</option>}
-            {Array.from({ length: 30 }, (_, i) => <option key={i} value={i + 1}>{i + 1} 年</option>)}
-          </select>
+          <span className="loan-years">
+            <select id="years" value={full ? years : ""} onChange={event => setYears(Number(event.target.value))}>
+              {!full && <option value="" disabled>自定义</option>}
+              {Array.from({ length: 30 }, (_, i) => <option key={i} value={i + 1}>{i + 1} 年</option>)}
+            </select>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 5.5 5 5 5-5" />
+            </svg>
+          </span>
           <NumberBox id="months" label="贷款期数（月）" integer value={form.months} unit="期"
             error={input.errors.months} onChange={months => update({ months })} />
         </div>

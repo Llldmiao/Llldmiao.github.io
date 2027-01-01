@@ -138,7 +138,23 @@
   font-size: 1.05rem;
 }
 .loan-pair :is(input[type="date"],select) { width: 100%; height: 44px; }
-.loan-term select { width: 110px; }
+.loan-years { position: relative; display: inline-flex; align-items: center; }
+.loan-years select {
+  width: 110px;
+  appearance: none;
+  padding-inline: 14px 34px;
+}
+.loan-years svg:not([data-ink]) {
+  position: absolute;
+  right: 11px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  color: var(--ll-ink-muted);
+  transition: color 150ms, transform 150ms;
+}
+.loan-years:is(:hover, :focus-within) svg { color: var(--blue); }
+.loan-years select:open + svg { transform: rotate(180deg); }
 .loan-term .loan-box {
   gap: 5px;
   width: 76px;
@@ -458,7 +474,7 @@
   .loan-mobile:has(.is-long) { flex-wrap: wrap; }
   .loan-method, .loan-rate { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
   .loan-method > span, .loan-rate > label:not(.loan-box), .loan-method [data-slot="toggle-group"] { grid-column: 1 / -1; width: 100%; }
-  .loan-term select { width: 98px; }
+  .loan-years select { width: 100px; padding-inline-start: 11px; }
   .loan-switch button { padding-inline: 6px; }
   .loan-download { padding-inline: 6px; }
   .loan-toolbar h2 { font-size: 1.2rem; }
