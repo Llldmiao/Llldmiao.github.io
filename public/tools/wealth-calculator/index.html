@@ -612,13 +612,13 @@
                 
                 <div class="input-group">
                     <label for="initialAsset">初始资产（万元）</label>
-                    <input type="number" id="initialAsset" value="100" step="0.1" onkeypress="handleEnterKey(event)">
+                    <notebook-number><input type="number" id="initialAsset" value="100" step="0.1" onkeypress="handleEnterKey(event)"></notebook-number>
                     <div class="unit">当前总资产</div>
                 </div>
 
                 <div class="input-group">
                     <label for="monthlyIncrease">每月新增（万元）</label>
-                    <input type="number" id="monthlyIncrease" value="1" step="0.1" onkeypress="handleEnterKey(event)">
+                    <notebook-number><input type="number" id="monthlyIncrease" value="1" step="0.1" onkeypress="handleEnterKey(event)"></notebook-number>
                     <div class="unit">除投资外的每月储蓄</div>
                 </div>
 
@@ -628,8 +628,8 @@
                         新增资金延迟计算收益
                     </label>
                     <div class="delay-control">
-                        <input type="number" id="contributionDelayMonths" value="3" min="0" step="1"
-                               disabled oninput="updateContributionDelayState()" onkeypress="handleEnterKey(event)">
+                        <notebook-number><input type="number" id="contributionDelayMonths" aria-label="新增资金延迟月数" value="3" min="0" step="1"
+                               disabled oninput="updateContributionDelayState()" onkeypress="handleEnterKey(event)"></notebook-number>
                         <span>个月</span>
                     </div>
                     <div class="unit" id="contributionDelayHint">关闭时：每月新增在月末加入资产，下月开始产生收益</div>
@@ -638,8 +638,8 @@
                 <div class="input-group">
                     <label for="contributionDuration">新增持续时间</label>
                     <div class="duration-control">
-                        <input type="number" id="contributionDuration" value="10" step="1" min="0"
-                               oninput="markContributionDurationEdited()" onkeypress="handleEnterKey(event)">
+                        <notebook-number><input type="number" id="contributionDuration" value="10" step="1" min="0"
+                               oninput="markContributionDurationEdited()" onkeypress="handleEnterKey(event)"></notebook-number>
                         <span class="notebook-select"><select id="contributionDurationUnit" aria-label="新增持续时间单位" onchange="markContributionDurationEdited()">
                             <option value="years" selected>年</option>
                             <option value="months">月</option>
@@ -650,20 +650,20 @@
 
                 <div class="input-group">
                     <label for="annualReturn">年化收益率（%）</label>
-                    <input type="number" id="annualReturn" value="30" step="0.5" onkeypress="handleEnterKey(event)">
+                    <notebook-number><input type="number" id="annualReturn" value="30" step="0.5" onkeypress="handleEnterKey(event)"></notebook-number>
                     <div class="unit">投资的预期年化收益率</div>
                 </div>
 
                 <div class="input-group">
                     <label for="targetMultiple">目标倍数</label>
-                    <input type="number" id="targetMultiple" value="10" step="0.5" min="1" onkeypress="handleEnterKey(event)">
+                    <notebook-number><input type="number" id="targetMultiple" value="10" step="0.5" min="1" onkeypress="handleEnterKey(event)"></notebook-number>
                     <div class="unit">期望资产增长到初始的几倍</div>
                 </div>
 
                 <div class="input-group">
                     <label for="yearsToSimulate">模拟年数</label>
-                    <input type="number" id="yearsToSimulate" value="10" step="1" min="1" max="30"
-                           oninput="syncContributionDuration()" onkeypress="handleEnterKey(event)">
+                    <notebook-number><input type="number" id="yearsToSimulate" value="10" step="1" min="1" max="30"
+                           oninput="syncContributionDuration()" onkeypress="handleEnterKey(event)"></notebook-number>
                     <div class="unit">预测未来多少年</div>
                 </div>
 
@@ -1008,5 +1008,6 @@
         };
     </script>
     <script src="/scripts/site.js"></script>
+    <script src="/scripts/notebook-number.js"></script>
 </body>
 </html>

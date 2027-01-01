@@ -31,6 +31,12 @@ await syncCalculator({
   sourceOverride: process.env.STOCK_TOOL_SOURCE,
   transformDocument(document) {
     return document
+      .replace(/<label\b(?![^>]*\bfor=)([^>]*)>([^<]+)<\/label>(\s*<input type="number" id="([^"]+)")/g,
+        '<label$1 for="$4">$2</label>$3')
+      .replace(/<td>(<input [^>]*class="bm-(price|amount)")/g, (_, field, key) => {
+        const label = key === "price" ? "单价 (元)" : "交易股数";
+        return `<td data-label="${label}">${field} aria-label="${label}"`;
+      })
       .replace("<label>年分红次数</label>", '<label for="dm_frequency">年分红次数</label>')
       .replace(/^[ \t]*<button\b[^>]*\bid="themeToggle"[^>]*>[^<]*<\/button>\r?\n/m, "")
       .replace(/>(📉|↕️|🎯|📝|💰|🚀|☾|☀)\s*/gu, (_, emoji) => `>${icons[emoji]} `)
