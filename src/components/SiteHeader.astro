@@ -1,6 +1,7 @@
 ---
 const { pathname } = Astro.url;
 const onHome = pathname === "/";
+const onTool = pathname.startsWith("/tools/");
 const onProjects = pathname.startsWith("/projects/");
 const onNotes = pathname.startsWith("/notes/");
 ---
@@ -8,13 +9,17 @@ const onNotes = pathname.startsWith("/notes/");
 <header class="notebook-header">
   <a class="notebook-brand" href="/" aria-label="Llldmiao 首页">
     <span class="notebook-mark">Llldmiao</span>
-    <span class="notebook-brand-name">/ 冷冷冷的喵</span>
+    {!onTool && <span class="notebook-brand-name">/ 冷冷冷的喵</span>}
   </a>
   <nav class="notebook-nav" aria-label="主导航">
-    <a href="/#work">方向</a>
-    <a href={onHome ? "#projects" : "/projects/"} aria-current={onProjects ? "page" : undefined}>项目</a>
-    <a href="/notes/" aria-current={onNotes ? "page" : undefined}>笔记</a>
-    <a href="/#contact">联系</a>
+    {onTool ? <a href="/projects/">全部项目</a> : (
+      <>
+        <a href="/#work">方向</a>
+        <a href={onHome ? "#projects" : "/projects/"} aria-current={onProjects ? "page" : undefined}>项目</a>
+        <a href="/notes/" aria-current={onNotes ? "page" : undefined}>笔记</a>
+        <a href="/#contact">联系</a>
+      </>
+    )}
   </nav>
   <button class="notebook-theme" type="button" aria-label="切换到深色模式" title="切换主题" data-theme-toggle>
     <svg class="notebook-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">

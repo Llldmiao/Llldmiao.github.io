@@ -1,0 +1,17 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Calculator from "@/components/mortgage/Calculator";
+import "@/styles/looseleaf.css";
+import "@/styles/mortgage.css";
+---
+
+<BaseLayout
+  title="房贷计算器 | Llldmiao"
+  description="试算商业贷款、公积金贷款和组合贷款，比较等额本息、等额本金和到期还本的月供、总利息，查看和导出还款明细。"
+>
+  <main id="main" class="mortgage">
+    <noscript>请启用 JavaScript 后调整贷款参数，以下为示例试算。</noscript>
+    <Calculator client:load />
+    <p class="mortgage-note">利率为可修改的示例值。按年利率除以 12 逐期计息，金额四舍五入到分，尾差在最后一期结清。结果仅供参考，实际还款以贷款合同和银行账单为准。</p>
+  </main>
+</BaseLayout>

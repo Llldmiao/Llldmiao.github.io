@@ -20,7 +20,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    href: z.url(),
+    href: z.union([z.url(), z.string().regex(/^\/tools\/[\w-]+\/$/)]),
     category: z.array(z.enum(["ai", "market", "utility", "writing", "system"])),
     featured: z.boolean().default(false),
     order: z.number().default(99)
